@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maveo</title>
+
+    <!-- icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/7.2.96/css/materialdesignicons.min.css" integrity="sha512-LX0YV/MWBEn2dwXCYgQHrpa9HJkwB+S+bnBpifSOTO1No27TqNMKYoAn6ff2FBh03THAzAiiCwQ+aPX+/Qt/Ow==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="shortcut icon" href="https://maveo.mobi/stream/assets/img/favicon.png" type="image/x-icon" />
+
+    <!-- bootstrap -->
+    <link rel="stylesheet" href="https://maveo.mobi/stream/assets/bootstrap/css/bootstrap.min.css" />
+
+    <!-- swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <!-- uicons -->
+    <link rel="stylesheet" href="https://maveo.mobi/stream/assets/uicons/css/uicons-regular-rounded.css" />
+
+    <!-- phosphor -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+
+    <!-- custom -->
+    <link rel="stylesheet" href="https://maveo.mobi/stream/assets/css/style.css" />
+
+    <!-- jquery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+    <!-- cloudinary -->
+    <link href="https://unpkg.com/cloudinary-video-player@1.10.6/dist/cld-video-player.min.css" rel="stylesheet" />
+    <script src="https://unpkg.com/cloudinary-video-player@1.10.6/dist/cld-video-player.min.js" type="text/javascript"></script>
+
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.6.8/plyr.css" />
+    <script src="https://cdn.plyr.io/3.6.8/plyr.polyfilled.js"></script>
+
+    <style>
+      .swiper {
+        width: 100%;
+        height: auto;
+        max-height: 700px;
+        aspect-ratio: 16 / 9;
+      }
+
+      .swiper-slide {
+        text-align: center;
+        font-size: 18px;
+        background: #444;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .swiper-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .card {
+        background-color: transparent !important;
+        color: white;
+      }
+      .card-img-merch {
+        border-radius: 24px;
+        object-fit: cover;
+        object-position: center;
+      }
+      .img-detail-product {
+        width: 100%;
+        height: auto;
+      }
+      .header-detail-merch .desc {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .img-checkout {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 12px;
+      }
+
+      .logo-shiping {
+        width: 40px;
+        height: 40px;
+        object-fit: cover;
+        object-position: center;
+      }
+    </style>
+  </head>
+
+  <body class="body-mobile">
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg nav-custom desktop fixed-top" data-bs-theme="dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <img src="https://maveo.mobi/stream/assets/img/logo-maveo.png" alt="" />
+        </a>
+        <a class="navbar-brand ms-auto d-block d-md-none" href="#">
+          <i class="mdi mdi-magnify fs-24"></i>
+        </a>
+        <button class="navbar-toggler" data-bs-toggle="offcanvas" href="#navbarNav" role="button" aria-controls="navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">
+          <div class="offcanvas-header">
+            <a class="navbar-brand" href="index.html">
+              <img src="https://maveo.mobi/stream/assets/img/logo.svg" alt="" />
+            </a>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          </div>
+          <ul class="navbar-nav ms-md-auto mx-3">
+            <li class="nav-item d-none d-md-block">
+              <a class="nav-link" href="#">
+                <i class="mdi mdi-magnify"></i>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Movies</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="merch.html">Merch</a>
+            </li>
+
+            <!-- before login -->
+            <!-- <li class="nav-item pe-0 mt-4 mt-md-0">
+              <a href="register.html" class="btn btn-outline-white me-2">
+                REGISTER
+              </a>
+              <a href="login.html" class="btn btn-primary">LOGIN</a>
+            </li> -->
+
+            <!-- after login -->
+            <li class="nav-item pe-0 mt-3 mt-md-0">
+              <a href="profile.html" class="d-flex align-items-center">
+                <img src="assets/img/avatar/img-ava03.png" class="ava-profile" alt="" />
+                <h6 class="text-white">Diagy</h6>
+              </a>
+            </li>
+            <li class="nav-item pe-0 mt-5 d-block d-md-none">
+              <a href="#" class="btn btn-soft w-100">LOGOUT</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <nav class="navbar navbar-expand-lg nav-custom mobile fixed-top" data-bs-theme="dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <img src="https://maveo.mobi/stream/assets/img/logo-maveo.png" alt="" />
+        </a>
+      </div>
+    </nav>
+
+    <!-- content -->
+    <div class="container-fluid">
+      <div class="row justify-content-center">
+        <div class="col-md-4">
+          <div class="content-profile">
+            <h4>Account Profile</h4>
+
+            <div class="d-flex align-items-center profile-name">
+              <img src="assets/img/avatar/img-ava03.png" class="ava-profile" alt="" />
+              <div class="name">
+                <h5>Diagy</h5>
+                <span class="fs-12">diagy@example.com</span>
+              </div>
+            </div>
+
+            <a href="subscribe.html" class="btn btn-primary my-3 w-100"> SUBSCRIBE </a>
+
+            <h5 class="mb-0 mt-3">Menus</h5>
+            <ul class="list-group list-group-flush list-menus">
+              <li class="list-group-item d-flex">
+                <a href="edit-profile.html" class="me-auto"> <i class="mdi mdi-account me-2"></i> Edit Profile </a>
+                <i class="mdi mdi-chevron-right text-white fs-18"></i>
+              </li>
+              <li class="list-group-item d-flex">
+                <a href="#" class="me-auto" data-bs-toggle="modal" data-bs-target="#languageModal"> <i class="mdi mdi-web me-2"></i> Language </a>
+                <i class="mdi mdi-chevron-right text-white fs-18"></i>
+              </li>
+              <li class="list-group-item d-flex">
+                <a href="order.html" class="me-auto"> <i class="ph ph-shopping-bag-open me-2"></i> My Order </a>
+                <i class="mdi mdi-chevron-right text-white fs-18"></i>
+              </li>
+            </ul>
+            <hr />
+            <a href="#" class="btn btn-soft w-100"> LOGOUT </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end content -->
+
+    <!-- modal language-->
+    <div class="modal fade" id="languageModal" tabindex="-1" data-bs-theme="dark">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-body my-3">
+            <h1 class="fs-20 fw-bold text-center" id="languageModalLabel">Change Language</h1>
+            <div class="row gy-2 my-4 mb-5">
+              <div class="col-12">
+                <input type="radio" class="btn-check" name="options" id="option2" autocomplete="off" checked />
+                <label class="btn btn-secondary w-100" for="option2">
+                  <img src="assets/img/united-kingdom.svg" class="" alt="" />
+                  ENGLISH
+                </label>
+              </div>
+              <div class="col-12">
+                <input type="radio" class="btn-check" name="options" id="option1" autocomplete="off" />
+                <label class="btn btn-secondary w-100" for="option1">
+                  <img src="assets/img/indonesia.svg" class="" alt="" />
+                  INDONESIA
+                </label>
+              </div>
+            </div>
+            <div class="d-inline d-flex justify-content-center mt-4">
+              <a href="#" class="btn btn-outline-white me-3" data-bs-dismiss="modal"> CANCEL </a>
+              <a href="#" class="btn btn-primary"> SAVE LANGUAGE </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer mt-top">
+      <div class="container-fluid">
+        <div class="d-flex align-items-end">
+          <img src="https://maveo.mobi/stream/assets/img/logo-maveo.png" class="logo-maveo landing" alt="" />
+          <ul id="listItems" class="list-inline mb-0 mx-auto">
+            <li class="list-inline-item me-4">
+              <a href="https://maveo.mobi/privacy-policy">Privacy</a>
+            </li>
+            <li class="list-inline-item me-4">
+              <a href="#">Terms & Conditions</a>
+            </li>
+          </ul>
+          <ul class="list-inline col-12 col-md-4 mb-0">
+            <li class="list-inline-item">
+              <a href="#">
+                <i class="fs-24 mdi mdi-facebook"></i>
+              </a>
+            </li>
+            <li class="list-inline-item">
+              <a href="#">
+                <i class="fs-24 mdi mdi-twitter"></i>
+              </a>
+            </li>
+            <li class="list-inline-item">
+              <a href="#">
+                <i class="fs-24 mdi mdi-youtube"></i>
+              </a>
+            </li>
+            <li class="list-inline-item">
+              <a href="#">
+                <i class="fs-24 mdi mdi-instagram"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="mt-4">
+          <span>©2025 Stream. All Rights Reserved.</span>
+        </div>
+      </div>
+    </footer>
+    <!-- navbar bottom -->
+    <div class="bottom-nav shadow-lg">
+      <div class="container">
+        <div class="row gx-0 box-wrapper ms-auto me-auto">
+          <div class="col">
+            <a class="nav-box" href="index.html">
+              <div class="nav-box-ico">
+                <i class="ph ph-house"></i>
+              </div>
+              <span class="nav-box-title">Home</span>
+            </a>
+          </div>
+          <div class="col">
+            <a class="nav-box" href="#">
+              <div class="nav-box-ico">
+                <i class="ph ph-film-strip"></i>
+              </div>
+              <span class="nav-box-title">Films</span>
+            </a>
+          </div>
+          <div class="col">
+            <a class="nav-box" href="merch.html">
+              <div class="nav-box-ico">
+                <i class="ph ph-shopping-bag-open"></i>
+              </div>
+              <span class="nav-box-title">Merch</span>
+            </a>
+          </div>
+          <div class="col active">
+            <a class="nav-box" href="profile.html">
+              <div class="nav-box-ico">
+                <i class="ph ph-user-circle"></i>
+              </div>
+              <span class="nav-box-title">Profile</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        const swiperBannerMerch = new Swiper(".swiper-banner-merch", {
+          pagination: {
+            el: ".swiper-pagination",
+            dynamicBullets: true,
+          },
+        });
+      });
+    </script>
+
+    <script>
+      const minusBtn = document.getElementById("minusBtn");
+      const plusBtn = document.getElementById("plusBtn");
+      const quantityInput = document.getElementById("quantity");
+
+      minusBtn.addEventListener("click", () => {
+        let current = parseInt(quantityInput.value);
+        if (current > 1) {
+          quantityInput.value = current - 1;
+        }
+      });
+
+      plusBtn.addEventListener("click", () => {
+        let current = parseInt(quantityInput.value);
+        quantityInput.value = current + 1;
+      });
+    </script>
+
+    <script>
+      function isMobile() {
+        return window.innerWidth < 768; // Change the threshold according to your design breakpoints
+      }
+
+      function updateListItems() {
+        var listItems = document.getElementById("listItems").getElementsByTagName("li");
+
+        for (var i = 0; i < listItems.length; i++) {
+          if (isMobile()) {
+            // listItems[i].classList.add('nav-item');
+            // listItems[i].classList.remove('list-inline-item');
+          } else {
+            // listItems[i].classList.add('list-inline-item');
+            // listItems[i].classList.remove('nav-item');
+          }
+        }
+      }
+
+      window.onload = updateListItems;
+      window.onresize = updateListItems;
+    </script>
+
+    <script src="https://maveo.mobi/stream/assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://maveo.mobi/stream/assets/js/main.js"></script>
+  </body>
+</html>

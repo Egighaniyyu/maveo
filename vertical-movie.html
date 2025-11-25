@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stream</title>
+
+    <!-- icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/7.2.96/css/materialdesignicons.min.css" integrity="sha512-LX0YV/MWBEn2dwXCYgQHrpa9HJkwB+S+bnBpifSOTO1No27TqNMKYoAn6ff2FBh03THAzAiiCwQ+aPX+/Qt/Ow==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- bootstrap -->
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css" />
+
+    <!-- swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <!-- custom -->
+    <link rel="stylesheet" href="https://demo.maveo.mobi/stream/assets/css/style.css" />
+
+    <style>
+      .swiper {
+        height: 100vh;
+      }
+
+      .swiper-slide {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .swiper-slide video {
+        height: 100%;
+        width: auto;
+        object-fit: cover;
+      }
+
+      .video-wrapper {
+        position: relative;
+        width: auto;
+        height: 100%;
+      }
+
+      .video-wrapper video {
+        width: auto;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* Ikon Play */
+      .play-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 64px;
+        color: white;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      .video-wrapper.paused .play-icon {
+        opacity: 1;
+      }
+
+      /* Video Info */
+      .video-info {
+        position: absolute;
+        bottom: 40px; /* di atas progress bar */
+        left: 10px;
+        right: 10px;
+        color: white;
+      }
+      .video-title {
+        font-weight: bold;
+        margin-bottom: 3px;
+      }
+      .video-synopsis {
+        font-size: 14px;
+        line-height: 1.4em;
+        max-height: 2.8em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+      .see-detail-btn {
+        margin-top: 5px;
+        padding: 5px 10px;
+        font-size: 13px;
+        border: none;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      /* Progress Bar (seekable) */
+      .progress-bar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.3);
+        cursor: pointer;
+      }
+      .progress {
+        height: 100%;
+        width: 0;
+        background: red;
+      }
+
+      /* Modal Bottom Sheet */
+      .synopsis-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 998;
+      }
+
+      .synopsis-modal-overlay.active {
+        display: block;
+      }
+
+      .synopsis-modal {
+        display: none;
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 0;
+        height: 80%;
+        background: white;
+        z-index: 999;
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+        transition: bottom 0.3s ease;
+        max-width: 100%;
+      }
+      .synopsis-modal.active {
+        display: block;
+      }
+      .modal-content {
+        padding: 20px;
+        height: 100%;
+        overflow-y: auto;
+      }
+      .close-btn {
+        font-size: 28px;
+        cursor: pointer;
+        position: absolute;
+        top: 15px;
+        right: 15px;
+      }
+      .thumb-modal-film {
+        width: 100px;
+        height: auto;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
+      .vertical-movie-tabs .nav-link {
+        color: #9e9e9e;
+        border: none;
+      }
+      .vertical-movie-tabs .nav-link.active {
+        color: #fff;
+        border-bottom: 1px solid #fff;
+      }
+      .btn-episode {
+        display: flex;
+        padding: 8px 10px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        flex: 1 0 0;
+
+        border-radius: 4px;
+        background: #214;
+
+        color: #fff;
+        text-align: center;
+        font-family: Montserrat, sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+        text-transform: capitalize;
+      }
+      .btn-episode:hover {
+        background: rgb(71, 34, 146);
+      }
+      .lock .btn-episode {
+        background: #565656;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+      .lock span {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        font-size: 8px;
+      }
+
+      .video-actions {
+        position: absolute;
+        right: 10px;
+        bottom: 150px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        z-index: 10;
+      }
+      .video-actions .action-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      .video-actions .action-btn:hover {
+        background: rgba(0, 0, 0, 0.8);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- navbar -->
+
+    <div class="container-fluid">
+      <section>
+        <div class="swiper swiper-vertical-movie">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="video-wrapper paused">
+                <video src="assets/video/video1.mp4" autoplay muted playsinline></video>
+
+                <!-- Tombol Aksi (Episode & Share) -->
+                <div class="video-actions">
+                  <button class="action-btn btn-sound-toggle">
+                    <i class="mdi mdi-volume-off"></i>
+                  </button>
+                  <button class="action-btn btn-episode-open">
+                    <i class="mdi mdi-playlist-play"></i>
+                  </button>
+                  <!-- <button class="action-btn btn-share">
+                    <i class="mdi mdi-share-variant"></i>
+                  </button> -->
+                </div>
+
+                <!-- Ikon Play -->
+                <div class="play-icon">
+                  <i class="mdi mdi-play"></i>
+                </div>
+
+                <!-- Overlay Info -->
+                <div class="video-info">
+                  <h5 class="video-title">Forever After, Never Again</h5>
+                  <p class="video-synopsis">Heartbroken, Susan endured her grief by living it up and flirting with every man in the wealthy class. Until one day, she met a very handsome bodyguard. Susan immediately pursued him and flirted with him for years. Until one day, she discovered that the handsome bodyguard only approached her because he was in love with her half-sister, the source of all her suffering since childhood.</p>
+                  <button class="see-detail-btn">See Detail</button>
+                </div>
+
+                <!-- Progress Bar (clickable seek) -->
+                <div class="progress-bar">
+                  <div class="progress"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="video-wrapper paused">
+                <video src="assets/video/video2.mp4" autoplay muted playsinline></video>
+
+                <!-- Tombol Aksi (Episode & Share) -->
+                <div class="video-actions">
+                  <button class="action-btn btn-sound-toggle">
+                    <i class="mdi mdi-volume-off"></i>
+                  </button>
+                  <button class="action-btn btn-episode-open">
+                    <i class="mdi mdi-playlist-play"></i>
+                  </button>
+                  <!-- <button class="action-btn btn-share">
+                    <i class="mdi mdi-share-variant"></i>
+                  </button> -->
+                </div>
+
+                <!-- Ikon Play -->
+                <div class="play-icon">
+                  <i class="mdi mdi-play"></i>
+                </div>
+
+                <!-- Overlay Info -->
+                <div class="video-info">
+                  <h5 class="video-title">Forever After, Never Again</h5>
+                  <p class="video-synopsis">Heartbroken, Susan endured her grief by living it up and flirting with every man in the wealthy class. Until one day, she met a very handsome bodyguard. Susan immediately pursued him and flirted with him for years. Until one day, she discovered that the handsome bodyguard only approached her because he was in love with her half-sister, the source of all her suffering since childhood.</p>
+                  <button class="see-detail-btn">See Detail</button>
+                </div>
+
+                <!-- Progress Bar (clickable seek) -->
+                <div class="progress-bar">
+                  <div class="progress"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Modal Detail Sinopsis -->
+        <div class="synopsis-modal-overlay"></div>
+        <div class="synopsis-modal">
+          <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <img src="assets/img/cover-film/cover-vertical-movie01.jpg" class="thumb-modal-film" />
+
+            <ul class="nav vertical-movie-tabs nav-underline" id="myTab" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="synopsis-tab" data-bs-toggle="tab" data-bs-target="#synopsis" type="button" role="tab" aria-controls="synopsis" aria-selected="true">Synopsis</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="episode-tab" data-bs-toggle="tab" data-bs-target="#episode" type="button" role="tab" aria-controls="episode" aria-selected="false">Episodes</button>
+              </li>
+            </ul>
+
+            <div class="tab-content mt-3" id="myTabContent">
+              <!-- Synopsis Tab -->
+              <div class="tab-pane fade show active" id="synopsis" role="tabpanel" aria-labelledby="synopsis-tab">
+                <h5 class="modal-title">Forever After, Never Again</h5>
+                <p class="modal-synopsis mt-2">Heartbroken, Susan endured her grief by living it up and flirting with every man in the wealthy class. Until one day, she met a very handsome bodyguard. Susan immediately pursued him and flirted with him for years. Until one day, she discovered that the handsome bodyguard only approached her because he was in love with her half-sister, the source of all her suffering since childhood.</p>
+              </div>
+
+              <!-- Episodes Tab -->
+              <div class="tab-pane fade" id="episode" role="tabpanel" aria-labelledby="episode-tab">
+                <h5>Episode List</h5>
+                <div class="row row-cols-4">
+                  <div class="col p-1 position-relative">
+                    <a href="#episode1" class="btn btn-episode">1</a>
+                  </div>
+                  <div class="col p-1 position-relative">
+                    <a href="#episode2" class="btn btn-episode">2</a>
+                  </div>
+                  <div class="col p-1 position-relative">
+                    <a href="#episode3" class="btn btn-episode">3</a>
+                  </div>
+                  <div class="col p-1 position-relative">
+                    <a href="#episode4" class="btn btn-episode">4</a>
+                  </div>
+                  <div class="col p-1 position-relative lock">
+                    <a href="#episode5" class="btn btn-episode">5</a>
+                    <span class="mdi mdi-lock-outline"></span>
+                  </div>
+                  <div class="col p-1 position-relative lock">
+                    <a href="#episode6" class="btn btn-episode lock">6</a>
+                    <span class="mdi mdi-lock-outline"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        const swiperVerticalMovie = new Swiper(".swiper-vertical-movie", {
+          direction: "vertical",
+          loop: false,
+          mousewheel: {
+            forceToAxis: true,
+            thresholdDelta: 25,
+            releaseOnEdges: true,
+          },
+          on: {
+            init: function () {
+              const firstVideo = document.querySelector(".swiper-slide-active video");
+              if (firstVideo) {
+                firstVideo.muted = true;
+                firstVideo.play().catch(() => {});
+                hidePlayIcon(firstVideo); // sembunyikan icon saat start
+              }
+            },
+            slideChangeTransitionEnd: function () {
+              document.querySelectorAll(".swiper-slide video").forEach((v) => {
+                v.pause();
+                v.currentTime = 0;
+                showPlayIcon(v); // set icon muncul saat video di-reset
+              });
+              const activeVideo = document.querySelector(".swiper-slide-active video");
+              if (activeVideo) {
+                activeVideo.muted = true;
+                activeVideo.play().catch(() => {});
+                hidePlayIcon(activeVideo); // sembunyikan icon saat mulai play
+              }
+            },
+          },
+        });
+
+        // === ICON PLAY CONTROL ===
+        function showPlayIcon(video) {
+          const wrapper = video.closest(".video-wrapper");
+          if (wrapper) wrapper.classList.add("paused");
+        }
+
+        function hidePlayIcon(video) {
+          const wrapper = video.closest(".video-wrapper");
+          if (wrapper) wrapper.classList.remove("paused");
+        }
+
+        document.querySelectorAll(".video-wrapper").forEach((wrapper) => {
+          const video = wrapper.querySelector("video");
+          const progressBar = wrapper.querySelector(".progress-bar");
+          const progress = wrapper.querySelector(".progress");
+
+          // default hide icon
+          hidePlayIcon(video);
+
+          // toggle play/pause saat klik di wrapper (kecuali tombol & progress bar)
+          wrapper.addEventListener("click", (e) => {
+            if (!e.target.classList.contains("see-detail-btn") && !e.target.classList.contains("progress-bar") && !e.target.classList.contains("progress")) {
+              if (video.paused) {
+                video.play();
+              } else {
+                video.pause();
+              }
+            }
+          });
+
+          // Tampilkan progress saat video berjalan
+          video.addEventListener("timeupdate", () => {
+            if (video.duration) {
+              const percent = (video.currentTime / video.duration) * 100;
+              progress.style.width = `${percent}%`;
+            }
+          });
+
+          // Klik progress bar untuk seek
+          progressBar.addEventListener("click", (e) => {
+            const rect = progressBar.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const seekTime = (clickX / rect.width) * video.duration;
+            video.currentTime = seekTime;
+          });
+
+          // Icon play control
+          video.addEventListener("pause", () => {
+            showPlayIcon(video);
+          });
+
+          video.addEventListener("play", () => {
+            hidePlayIcon(video);
+          });
+        });
+
+        // === BUTTONS CONTROL ===
+        document.querySelectorAll(".btn-episode-open").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            // buka modal
+            const wrapper = btn.closest(".video-wrapper");
+            const video = wrapper.querySelector("video");
+
+            // buka modal langsung ke tab Episodes
+            openModal({
+              title: wrapper.querySelector(".video-title").textContent,
+              synopsis: wrapper.querySelector(".video-synopsis").textContent,
+              img: wrapper.querySelector(".thumb-modal-film")?.src || "assets/img/cover-film/cover-vertical-movie01.jpg",
+              videoWidth: video.clientWidth,
+            });
+
+            // switch ke tab Episodes
+            const episodeTab = document.querySelector("#episode-tab");
+            const tab = new bootstrap.Tab(episodeTab);
+            tab.show();
+          });
+        });
+
+        document.querySelectorAll(".btn-share").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            // untuk sekarang placeholder
+            alert("Share feature coming soon!");
+          });
+        });
+
+        document.querySelectorAll(".btn-sound-toggle").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+
+            const wrapper = btn.closest(".video-wrapper");
+            const video = wrapper.querySelector("video");
+            const icon = btn.querySelector("i");
+
+            video.muted = !video.muted;
+
+            if (video.muted) {
+              icon.classList.remove("mdi-volume-high");
+              icon.classList.add("mdi-volume-off");
+            } else {
+              icon.classList.remove("mdi-volume-off");
+              icon.classList.add("mdi-volume-high");
+            }
+          });
+        });
+
+        // === MODAL ===
+        const modal = document.querySelector(".synopsis-modal");
+        const modalOverlay = document.querySelector(".synopsis-modal-overlay");
+        const modalTitle = modal.querySelector(".modal-title");
+        const modalSynopsis = modal.querySelector(".modal-synopsis");
+        const modalImg = modal.querySelector(".thumb-modal-film");
+
+        function closeModal() {
+          modal.classList.remove("active");
+          modalOverlay.classList.remove("active");
+          swiperVerticalMovie.allowTouchMove = true; // enable swipe lagi
+        }
+
+        function openModal(data) {
+          modalTitle.textContent = data.title;
+          modalSynopsis.textContent = data.synopsis;
+          modalImg.src = data.img || "";
+          modal.style.width = data.videoWidth + "px";
+          modal.classList.add("active");
+          modalOverlay.classList.add("active");
+          swiperVerticalMovie.allowTouchMove = false; // disable swipe
+        }
+
+        document.querySelectorAll(".see-detail-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const wrapper = btn.closest(".video-wrapper");
+            const video = wrapper.querySelector("video");
+            openModal({
+              title: wrapper.querySelector(".video-title").textContent,
+              synopsis: wrapper.querySelector(".video-synopsis").textContent,
+              img: wrapper.querySelector(".thumb-modal-film")?.src || "assets/img/cover-film/cover-vertical-movie01.jpg",
+              videoWidth: video.clientWidth,
+            });
+          });
+        });
+
+        modalOverlay.addEventListener("click", closeModal);
+        modal.querySelector(".close-btn").addEventListener("click", closeModal);
+      });
+    </script>
+  </body>
+</html>

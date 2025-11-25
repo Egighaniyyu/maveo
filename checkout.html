@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maveo</title>
+
+    <!-- icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/7.2.96/css/materialdesignicons.min.css" integrity="sha512-LX0YV/MWBEn2dwXCYgQHrpa9HJkwB+S+bnBpifSOTO1No27TqNMKYoAn6ff2FBh03THAzAiiCwQ+aPX+/Qt/Ow==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="shortcut icon" href="https://maveo.mobi/stream/assets/img/favicon.png" type="image/x-icon" />
+
+    <!-- bootstrap -->
+    <link rel="stylesheet" href="https://maveo.mobi/stream/assets/bootstrap/css/bootstrap.min.css" />
+
+    <!-- swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <!-- uicons -->
+    <link rel="stylesheet" href="https://maveo.mobi/stream/assets/uicons/css/uicons-regular-rounded.css" />
+
+    <!-- phosphor -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+
+    <!-- custom -->
+    <link rel="stylesheet" href="https://maveo.mobi/stream/assets/css/style.css" />
+
+    <!-- jquery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+    <!-- cloudinary -->
+    <link href="https://unpkg.com/cloudinary-video-player@1.10.6/dist/cld-video-player.min.css" rel="stylesheet" />
+    <script src="https://unpkg.com/cloudinary-video-player@1.10.6/dist/cld-video-player.min.js" type="text/javascript"></script>
+
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.6.8/plyr.css" />
+    <script src="https://cdn.plyr.io/3.6.8/plyr.polyfilled.js"></script>
+
+    <style>
+      .swiper {
+        width: 100%;
+        height: auto;
+        max-height: 700px;
+        aspect-ratio: 16 / 9;
+      }
+
+      .swiper-slide {
+        text-align: center;
+        font-size: 18px;
+        background: #444;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .swiper-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .card {
+        background-color: transparent !important;
+        color: white;
+      }
+      .card-img-merch {
+        border-radius: 24px;
+        object-fit: cover;
+        object-position: center;
+      }
+      .img-detail-product {
+        width: 100%;
+        height: auto;
+      }
+      .header-detail-merch .desc {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .img-checkout {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 12px;
+      }
+    </style>
+  </head>
+
+  <body class="body-mobile">
+    <!-- navbar -->
+    <nav class="navbar navbar-expand-lg nav-custom desktop fixed-top" data-bs-theme="dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <img src="https://maveo.mobi/stream/assets/img/logo-maveo.png" alt="" />
+        </a>
+        <a class="navbar-brand ms-auto d-block d-md-none" href="#">
+          <i class="mdi mdi-magnify fs-24"></i>
+        </a>
+        <button class="navbar-toggler" data-bs-toggle="offcanvas" href="#navbarNav" role="button" aria-controls="navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">
+          <div class="offcanvas-header">
+            <a class="navbar-brand" href="index.html">
+              <img src="https://maveo.mobi/stream/assets/img/logo.svg" alt="" />
+            </a>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+          </div>
+          <ul class="navbar-nav ms-md-auto mx-3">
+            <li class="nav-item d-none d-md-block">
+              <a class="nav-link" href="#">
+                <i class="mdi mdi-magnify"></i>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Movies</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="merch.html">Merch</a>
+            </li>
+
+            <!-- before login -->
+            <!-- <li class="nav-item pe-0 mt-4 mt-md-0">
+              <a href="register.html" class="btn btn-outline-white me-2">
+                REGISTER
+              </a>
+              <a href="login.html" class="btn btn-primary">LOGIN</a>
+            </li> -->
+
+            <!-- after login -->
+            <!-- before login -->
+            <li class="nav-item pe-0 mt-4 mt-md-0">
+              <a href="index.html" class="btn btn-primary"> SIGN IN </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <nav class="navbar navbar-expand-lg nav-custom mobile fixed-top" data-bs-theme="dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <img src="https://maveo.mobi/stream/assets/img/logo-maveo.png" alt="" />
+        </a>
+      </div>
+    </nav>
+
+    <!-- form checkout -->
+    <section id="form-checkout">
+      <div class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <!-- LEFT: FORM -->
+            <div class="col-md-7">
+              <!-- Account Information -->
+              <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h4 class="fw-bold">Account Information</h4>
+                </div>
+                <form>
+                  <div class="d-flex flex-column">
+                    <p>Don't have an account yet?</p>
+                    <a href="checkout-login.html" class="btn btn-primary" style="width: fit-content">Sign In</a>
+                  </div>
+                  <div class="mb-3 visually-hidden">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" value="Egi" />
+                  </div>
+                  <div class="mb-3 visually-hidden">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="text" class="form-control" id="phone" value="08123456789" />
+                  </div>
+                </form>
+              </div>
+
+              <!-- Shipping Address -->
+              <div class="mb-4">
+                <h4 class="fw-bold">Shipping Address</h4>
+                <form>
+                  <div class="mb-3">
+                    <label for="name" class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="name" placeholder="Enter recipient's name" />
+                  </div>
+                  <div class="mb-3">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="text" class="form-control" id="phone" placeholder="Enter your phone number" />
+                  </div>
+                  <div class="mb-3">
+                    <label for="address" class="form-label">Address</label>
+                    <textarea class="form-control" id="address" rows="3" placeholder="Enter your address"></textarea>
+                  </div>
+                  <div class="mb-3">
+                    <label for="province" class="form-label">Province</label>
+                    <input type="text" class="form-control" id="province" placeholder="Enter your province" />
+                  </div>
+                  <div class="mb-3">
+                    <label for="city" class="form-label">City</label>
+                    <input type="text" class="form-control" id="city" placeholder="Enter your city" />
+                  </div>
+                  <div class="mb-3">
+                    <label for="subdistrict" class="form-label">Subdistrict</label>
+                    <input type="text" class="form-control" id="subdistrict" placeholder="Enter your subdistrict" />
+                  </div>
+                  <div class="mb-3">
+                    <label for="village" class="form-label">Village</label>
+                    <input type="text" class="form-control" id="village" placeholder="Enter your village" />
+                  </div>
+                  <div class="mb-3">
+                    <label for="postal-code" class="form-label">Postal Code</label>
+                    <input type="text" class="form-control" id="postal-code" placeholder="Enter your postal code" />
+                  </div>
+                  <a href="checkout-login.html" class="btn btn-primary w-100 fs-14 fw-medium">Proceed to Payment</a>
+                </form>
+              </div>
+            </div>
+
+            <!-- RIGHT: ORDER SUMMARY -->
+            <div class="col-md-5">
+              <h4 class="fw-bold mb-3">Order Summary</h4>
+              <div class="border rounded p-3 mb-3">
+                <!-- Product 1 -->
+                <div class="d-flex align-items-center mb-3">
+                  <img src="assets/img/merch/product1/product1-1.webp" class="me-3 img-checkout" alt="Product" />
+                  <div class="flex-grow-1">
+                    <p class="mb-0 fw-semibold">MENCURI RADEN SALEH T Shirt</p>
+                    <small>IDR 220.000 x2</small>
+                  </div>
+                  <span class="fw-semibold">IDR 440.000</span>
+                </div>
+
+                <hr />
+                <div class="d-flex justify-content-between">
+                  <span>Subtotal</span>
+                  <span class="fw-semibold">IDR 440.000</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>Shipping</span>
+                  <em>Calculated at the next step</em>
+                </div>
+                <hr />
+                <div class="d-flex justify-content-between">
+                  <span>Total</span>
+                  <span class="fw-bold">IDR 440.000</span>
+                </div>
+                <small class="text-muted">Shipping cost not included</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- end banner -->
+
+    <footer class="footer mt-top">
+      <div class="container-fluid">
+        <div class="d-flex align-items-end">
+          <img src="https://maveo.mobi/stream/assets/img/logo-maveo.png" class="logo-maveo landing" alt="" />
+          <ul id="listItems" class="list-inline mb-0 mx-auto">
+            <li class="list-inline-item me-4">
+              <a href="https://maveo.mobi/privacy-policy">Privacy</a>
+            </li>
+            <li class="list-inline-item me-4">
+              <a href="#">Terms & Conditions</a>
+            </li>
+          </ul>
+          <ul class="list-inline col-12 col-md-4 mb-0">
+            <li class="list-inline-item">
+              <a href="#">
+                <i class="fs-24 mdi mdi-facebook"></i>
+              </a>
+            </li>
+            <li class="list-inline-item">
+              <a href="#">
+                <i class="fs-24 mdi mdi-twitter"></i>
+              </a>
+            </li>
+            <li class="list-inline-item">
+              <a href="#">
+                <i class="fs-24 mdi mdi-youtube"></i>
+              </a>
+            </li>
+            <li class="list-inline-item">
+              <a href="#">
+                <i class="fs-24 mdi mdi-instagram"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="mt-4">
+          <span>©2025 Stream. All Rights Reserved.</span>
+        </div>
+      </div>
+    </footer>
+    <!-- navbar bottom -->
+    <div class="bottom-nav shadow-lg">
+      <div class="container">
+        <div class="row gx-0 box-wrapper ms-auto me-auto">
+          <div class="col">
+            <a class="nav-box" href="index.html">
+              <div class="nav-box-ico">
+                <i class="ph ph-house"></i>
+              </div>
+              <span class="nav-box-title">Home</span>
+            </a>
+          </div>
+          <div class="col">
+            <a class="nav-box" href="#">
+              <div class="nav-box-ico">
+                <i class="ph ph-film-strip"></i>
+              </div>
+              <span class="nav-box-title">Films</span>
+            </a>
+          </div>
+          <div class="col active">
+            <a class="nav-box" href="merch.html">
+              <div class="nav-box-ico">
+                <i class="ph ph-shopping-bag-open"></i>
+              </div>
+              <span class="nav-box-title">Merch</span>
+            </a>
+          </div>
+          <div class="col">
+            <a class="nav-box" href="profile.html">
+              <div class="nav-box-ico">
+                <i class="ph ph-user-circle"></i>
+              </div>
+              <span class="nav-box-title">Profile</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        const swiperBannerMerch = new Swiper(".swiper-banner-merch", {
+          pagination: {
+            el: ".swiper-pagination",
+            dynamicBullets: true,
+          },
+        });
+      });
+    </script>
+
+    <script>
+      const minusBtn = document.getElementById("minusBtn");
+      const plusBtn = document.getElementById("plusBtn");
+      const quantityInput = document.getElementById("quantity");
+
+      minusBtn.addEventListener("click", () => {
+        let current = parseInt(quantityInput.value);
+        if (current > 1) {
+          quantityInput.value = current - 1;
+        }
+      });
+
+      plusBtn.addEventListener("click", () => {
+        let current = parseInt(quantityInput.value);
+        quantityInput.value = current + 1;
+      });
+    </script>
+
+    <script>
+      function isMobile() {
+        return window.innerWidth < 768; // Change the threshold according to your design breakpoints
+      }
+
+      function updateListItems() {
+        var listItems = document.getElementById("listItems").getElementsByTagName("li");
+
+        for (var i = 0; i < listItems.length; i++) {
+          if (isMobile()) {
+            // listItems[i].classList.add('nav-item');
+            // listItems[i].classList.remove('list-inline-item');
+          } else {
+            // listItems[i].classList.add('list-inline-item');
+            // listItems[i].classList.remove('nav-item');
+          }
+        }
+      }
+
+      window.onload = updateListItems;
+      window.onresize = updateListItems;
+    </script>
+
+    <script src="https://maveo.mobi/stream/assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://maveo.mobi/stream/assets/js/main.js"></script>
+  </body>
+</html>

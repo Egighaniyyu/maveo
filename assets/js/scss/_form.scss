@@ -1,0 +1,80 @@
+.form-control, .form-select {
+    background-color: $bg-form;
+    color: $white;
+    border-radius: 4px;
+    border: 0;
+    font-size: 14px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: 12px;
+    &::placeholder {
+        color: $muted;
+    }
+    &:focus {
+        background: $bg-form;
+        border: 0;
+        outline: 1px solid $white;
+        box-shadow: none;
+        color: $white;
+    }
+    &.otp__digit {
+        border-radius: 8px !important;
+        font-size: 24px;
+        text-align: center;
+        &::-webkit-outer-spin-button,
+        &::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+        }
+        &[type=number] {
+            -moz-appearance: textfield;
+          }
+    }
+}
+
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.form-label {
+    font-size: 14px;
+    color: $white;
+    font-weight: $regular;
+}
+
+.form-search {
+    &:focus-within {
+        border-radius: 8px;
+        border: 0;
+        outline: 1px solid $white;
+    }
+    span {
+        border-radius: 8px;
+        background: $bg-form;
+        border: 0;
+        color: $white;
+    }
+
+    .form-select {
+        border-radius: 0 8px 8px 0;
+        background-color: $primary;
+        color: $white;
+        width: 140px;
+    }
+    .form-control {
+        outline: none;
+        border-radius: 8px;
+    }
+    &.search-home {
+        .form-control {
+            background: rgba(255, 255, 255, 0.10);
+            &::placeholder {
+                color: darken($white, 20);
+            }
+        }
+        span {
+            background: rgba(255, 255, 255, 0.10);
+            margin-left: 0 !important;
+        }
+    }
+}
